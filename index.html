@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Dành cho bạn</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #315c61;
+        --soft: #67858a;
+        --accent: #89d9bf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        color: #315c61;
+        color: var(--text);
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+        background: #edf5fc;
+        background-image:
+          radial-gradient(ellipse at 12% 20%, #d4e6ff 0, transparent 48%),
+          radial-gradient(ellipse at 90% 85%, #c9f0df 0, transparent 52%);
+      }
+button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #527fbe;
+        outline-offset: 5px;
+      }
+      .page {
+        max-width: 940px;
+        margin: auto;
+        padding: 30px 36px 24px;
+        padding-top: calc(30px + env(safe-area-inset-top, 0px));
+        position: relative;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+      .brand-icon {
+        background: rgba(255, 255, 255, 0.600);
+        border: 1px solid white;
+        border-radius: 13px;
+        padding: 9px 12px;
+        font-size: 20px;
+      }
+      #mus {
+        border: 1px solid #fff;
+        background: rgba(255, 255, 255, 0.502);
+        padding: 11px 16px;
+        border-radius: 30px;
+        color: var(--text);
+        font-size: 12px;
+      }
+      .intro {
+        text-align: center;
+        margin: 42px 0 14px;
+      }
+h1 {
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 36px;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.45;
+        letter-spacing: normal;
+        margin: 16px 0;
+      }
+      h1 em {
+        color: #4f9987;
+        font-weight: inherit;
+        font-style: normal;
+      }
+      .sub {
+        color: #67858a; color: var(--soft);
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .station {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 44px;
+        align-items: center;
+        margin: 26px auto 34px;
+        max-width: 900px;
+      }
+      .scene {
+        position: relative;
+        height: 330px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .halo {
+        position: absolute;
+        width: 290px;
+        height: 290px;
+        background: linear-gradient(140deg, rgba(255, 255, 255, 0.651), rgba(213, 238, 231, 0.361));
+        border: 1px solid rgba(255, 255, 255, 0.600);
+        border-radius: 50%;
+      }
+      .halo::before {
+        content: "";
+        position: absolute;
+        top: -18px;
+        right: -18px;
+        bottom: -18px;
+        left: -18px;
+        border: 1px dashed rgba(139, 182, 180, 0.302);
+        border-radius: 50%;
+      }
+      .pet-wrap {
+        position: relative;
+        transform: rotate(-7deg);
+      }
+      .pet {
+        width: 143px;
+        height: 186px;
+        position: relative;
+        border: 5px solid #648f88;
+        border-radius: 34px;
+        background: linear-gradient(120deg, #fff, #e9faf5);
+        box-shadow:
+          inset 5px 0 0 #fff,
+          8px 12px 0 rgba(108, 155, 141, 0.125);
+        animation: bob 3.5s ease-in-out infinite;
+      }
+      .pet::before {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 16px;
+        top: -20px;
+        left: 42px;
+        border: 5px solid #648f88;
+        border-bottom: 0;
+        border-radius: 9px 9px 0 0;
+        background: #d6eee6;
+      }
+      .charge-fill {
+        position: absolute;
+        bottom: 9px;
+        left: 9px;
+        right: 9px;
+        height: 52%;
+        max-height: 88%;
+        background: linear-gradient(#b4edcf, #8bd7bd);
+        border-radius: 20px;
+        transition: height 1s ease;
+      }
+      .eye {
+        position: absolute;
+        top: 64px;
+        width: 9px;
+        height: 13px;
+        border-radius: 50%;
+        background: #375e5a;
+        animation: blink 5s infinite;
+      }
+      .eye.left {
+        left: 37px;
+      }
+      .eye.right {
+        right: 37px;
+      }
+      .pet i {
+        position: absolute;
+        left: 57px;
+        top: 80px;
+        width: 20px;
+        height: 11px;
+        border: 3px solid #375e5a;
+        border-top: 0;
+        border-radius: 0 0 15px 15px;
+      }
+      .pet b {
+        position: absolute;
+        top: 78px;
+        width: 22px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(239, 169, 180, 0.667);
+      }
+      .pet b:first-of-type {
+        left: 19px;
+      }
+      .pet b:last-of-type {
+        right: 19px;
+      }
+      .arm {
+        position: absolute;
+        width: 29px;
+        height: 12px;
+        border-radius: 20px;
+        background: #648f88;
+        top: 112px;
+      }
+      .arm.left {
+        left: -22px;
+        transform: rotate(-30deg);
+      }
+      .arm.right {
+        right: -22px;
+        transform: rotate(30deg);
+      }
+      .feet {
+        position: absolute;
+        bottom: -12px;
+        left: 28px;
+        width: 24px;
+        height: 13px;
+        border-radius: 0 0 12px 12px;
+        background: #648f88;
+        box-shadow: 58px 0 #648f88;
+      }
+      .pet.happy {
+        animation: jump 0.7s ease 2;
+      }
+      .shadow {
+        width: 136px;
+        height: 17px;
+        background: rgba(114, 156, 140, 0.145);
+        filter: blur(4px);
+        border-radius: 50%;
+        position: absolute;
+        bottom: 38px;
+      }
+      .bubble {
+        position: absolute;
+        left: 0;
+        top: 7px;
+        font-size: 11px;
+        color: #638c85;
+        transform: rotate(-8deg);
+      }
+      .letter {
+        position: relative;
+        background: #fffdf8;
+        padding: 30px 29px 25px;
+        border: 1px solid #fff;
+        border-radius: 22px;
+        box-shadow: 0 8px 28px rgba(109, 156, 152, 0.078);
+      }
+.letter-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #7b9b95;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+      }
+      .letter-top span:last-child {
+        font-size: 23px;
+        color: #b3cfc4;
+      }
+      .card {
+        min-height: 161px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        margin: 14px 0 18px;
+        line-height: 1.8;
+        font-size: 18px;
+        font-weight: 500;
+        text-wrap: pretty;
+      }
+      .card small {
+        font-size: 13px;
+        color: #78928c;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+.action {
+        text-align: center;
+      }
+      #go {
+        background: #356d64;
+        color: #fff;
+        padding: 16px 29px;
+        border-radius: 18px;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow:
+          0 6px 0 #27594f,
+          0 12px 26px rgba(56, 111, 98, 0.145);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      #go:hover {
+        transform: translateY(-2px);
+        background: #407e72;
+      }
+      #go:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #27594f;
+      }
+.rituals {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 32px auto 0;
+        max-width: 740px;
+      }
+      .ritual {
+        padding: 17px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.851);
+        background: rgba(255, 255, 255, 0.341);
+        border-radius: 18px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #557777;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .ritual:hover {
+        background: rgba(255, 255, 255, 0.682);
+        transform: translateY(-3px);
+      }
+      .ritual .icon {
+        font-size: 24px;
+      }
+      .ritual strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      footer {
+        text-align: center;
+        font-size: 10px;
+        color: #6c8989;
+        margin: 28px 0 0;
+        letter-spacing: 0.3px;
+      }
+      .fl {
+        position: fixed;
+        bottom: -35px;
+        z-index: 10;
+        pointer-events: none;
+        animation: up 4s ease-out forwards;
+        animation: up var(--d) ease-out forwards;
+      }
+      .card.a1 {
+        animation: pop 0.6s ease;
+      }
+      .card.a2 {
+        animation: slideL 0.6s ease;
+      }
+      .card.a3 {
+        animation: flip 0.7s ease;
+      }
+      .card.a4 {
+        animation: pop 0.7s ease;
+      }
+      .breathing .halo {
+        animation: breathe 8s ease-in-out 3;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(0.85);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-10px) rotate(3deg);
+        }
+      }
+      @keyframes jump {
+        40% {
+          transform: translateY(-25px) rotate(7deg);
+        }
+      }
+      @keyframes blink {
+        0%,
+        94%,
+        100% {
+          transform: scaleY(1);
+        }
+        97% {
+          transform: scaleY(0.1);
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes slideL {
+        from {
+          opacity: 0;
+          transform: translateX(-16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes flip {
+        from {
+          opacity: 0;
+          transform: perspective(500px) rotateX(40deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes up {
+        to {
+          transform: translate(var(--x), -105vh) rotate(var(--r));
+          opacity: 0;
+        }
+      }
+      /* Let content wrap naturally when text is enlarged. */
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      .page { width:100%; padding-bottom:32px; padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px)); }
+      .station > *, .topbar > *, .rituals > * { min-width:0; }
+      .brand { letter-spacing:0; }
+      .brand-icon { flex-shrink:0; margin-right:10px; }
+      .brand { gap:0; }
+      #mus { flex-shrink:0; margin-left:16px; min-height:44px; }
+      .topbar { gap:0; }
+      .card { overflow-wrap:break-word; word-wrap:break-word; }
+      .card > * + * { margin-top:16px; }
+      .card { gap:0; }
+      .ritual { min-height:64px; justify-content:center; }
+      .ritual .icon { flex-shrink:0; margin-right:10px; }
+      .ritual { gap:0; }
+      .ritual strong { font-size:13px; line-height:1.5; }
+      #go { min-height:52px; max-width:100%; line-height:1.5; }
+      button, a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+      button:focus { outline:2px solid #527fbe; outline-offset:4px; }
+      button:focus:not(:focus-visible) { outline:none; }
+      footer { font-size:12px; line-height:1.8; }
+      .music-panel { width:100%; }
+      @media (min-width:761px) and (max-width:1000px) {
+        .page { padding-left:28px; padding-right:28px; }
+        .station { gap:24px; }
+        .halo { width:250px; height:250px; }
+        .letter { padding:26px 24px; }
+      }
+      @media (max-width:760px) {
+        .page { max-width:580px; padding:22px 24px 28px; padding-top:calc(22px + env(safe-area-inset-top, 0px)); }
+        .intro { margin-top:30px; }
+        h1 { font-size:32px; }
+        .sub { font-size:14px; }
+        .station { grid-template-columns:minmax(0,1fr); gap:16px; margin:18px 0 28px; }
+        .scene { height:246px; width:100%; max-width:340px; margin:auto; }
+        .halo { width:208px; height:208px; }
+        .halo::before { top:-12px; right:-12px; bottom:-12px; left:-12px; }
+        .pet-wrap { transform:rotate(-7deg) scale(.82); }
+        .shadow { bottom:16px; width:110px; }
+        .bubble { top:5px; left:12px; transform:none; font-size:12px; }
+        .letter { padding:24px; width:100%; }
+        .card { min-height:132px; font-size:17px; margin:10px 0 0; }
+        .card small { font-size:13px; }
+        .rituals { gap:10px; margin-top:24px; }
+        .ritual { flex-direction:column; text-align:center; padding:14px 8px; }
+        .ritual .icon { margin:0 0 8px; font-size:23px; }
+        .ritual strong { font-size:12px; }
+        footer { margin-top:24px; }
+      }
+      @media (max-width:380px) {
+        .page { padding-left:16px; padding-right:16px; padding-left:calc(16px + env(safe-area-inset-left, 0px)); padding-right:calc(16px + env(safe-area-inset-right, 0px)); }
+        .topbar { flex-wrap:wrap; justify-content:center; }
+        .brand { width:100%; justify-content:center; font-size:13px; }
+        .brand-icon { padding:4px 9px; border-radius:10px; }
+        #mus { margin:12px 0 0; padding:9px 16px; }
+        .intro { margin-top:22px; }
+        h1 { font-size:27px; margin:12px 0; }
+        .scene { height:216px; }
+        .halo { width:184px; height:184px; }
+        .pet-wrap { transform:rotate(-7deg) scale(.74); }
+        .bubble { left:4px; top:0; }
+        .letter { padding:20px 18px; border-radius:18px; }
+        .letter-top { letter-spacing:1px; font-size:10px; }
+        .card { font-size:16px; }
+        #go { width:100%; padding:15px 16px; }
+        .rituals { gap:6px; }
+        .ritual { padding:12px 5px; border-radius:14px; }
+      }
+      @media (max-height:500px) and (min-width:600px) {
+        .intro { margin-top:20px; }
+        .station { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:20px; }
+        .scene { height:240px; }
+        .halo { width:190px; height:190px; }
+        .pet-wrap { transform:rotate(-7deg) scale(.78); }
+      }
+      /* A stacked layout remains usable without CSS Grid. */
+      @supports not (display:grid) {
+        .station { display:block; }
+        .letter { max-width:480px; margin:16px auto 0; }
+        .rituals { display:block; }
+        .ritual { width:100%; margin-top:10px; flex-direction:row; }
+        .ritual .icon { margin:0 10px 0 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .fl {
+          display: none;
+        }
+      }
+      .music-panel { max-width:640px; margin:24px auto 0; text-align:center; }
+      .music-panel[hidden] { display:none; }
+      .music-panel p, .music-panel a { font-size:12px; color:var(--soft); }
+      .music-panel audio { display:block; width:100%; max-width:420px; margin:0 auto; }
+      /* Compact, single-screen layout for phones, including landscape. */
+      @media (max-width:760px), (max-height:500px) and (max-width:1000px) {
+        body { height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+        .page {
+          position:absolute; top:50%; left:0; max-width:none; width:100%;
+          padding:12px 18px;
+          padding-top:calc(12px + env(safe-area-inset-top, 0px));
+          padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+          transform-origin:center center;
+        }
+        .topbar { justify-content:center; }
+        .brand { width:auto; font-size:12px; justify-content:center; text-align:center; }
+        .brand-icon { font-size:17px; padding:2px 7px; margin-right:8px; }
+        .intro { margin:12px 0 0; }
+        h1 { font-size:25px; line-height:1.3; margin:0 0 7px; }
+        .sub { font-size:12px; line-height:1.5; }
+        .station { grid-template-columns:minmax(0,1fr); gap:8px; margin:8px auto 14px; max-width:460px; }
+        .scene { height:132px; max-width:260px; }
+        .halo { width:112px; height:112px; }
+        .halo::before { top:-8px; right:-8px; bottom:-8px; left:-8px; }
+        .pet-wrap { transform:rotate(-7deg) scale(.51); }
+        .bubble { left:0; top:8px; max-width:76px; font-size:10px; line-height:1.5; }
+        .shadow { bottom:3px; width:76px; height:10px; }
+        .letter { padding:15px 18px; border-radius:18px; }
+        .letter-top { font-size:10px; letter-spacing:1px; }
+        .letter-top span:last-child { font-size:19px; line-height:1; }
+        .card { min-height:0; font-size:15px; line-height:1.65; margin:10px 0 0; }
+        .card > * + * { margin-top:9px; }
+        .card small { font-size:11px; line-height:1.5; }
+        #go { width:auto; min-height:44px; font-size:14px; padding:11px 24px; border-radius:14px; box-shadow:0 4px 0 #27594f; }
+        .rituals { max-width:460px; margin-top:18px; gap:8px; }
+        .ritual { min-height:48px; padding:8px 4px; border-radius:12px; }
+        .ritual .icon { font-size:18px; margin:0 0 3px; }
+        .ritual strong { font-size:11px; line-height:1.4; }
+        footer { margin-top:12px; font-size:10px; line-height:1.5; }
+      }
+      @media (max-height:500px) and (min-width:500px) and (max-width:1000px) {
+        .page { padding-left:28px; padding-right:28px; }
+        .intro { margin-top:6px; }
+        h1 { font-size:22px; }
+        h1 br { display:none; }
+        .station { max-width:640px; grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); gap:18px; margin-top:6px; }
+        .scene { height:138px; }
+        .rituals { max-width:640px; margin-top:12px; }
+        .ritual { flex-direction:row; }
+        .ritual .icon { margin:0 7px 0 0; }
+        footer { margin-top:8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <span class="brand"
+          ><span class="brand-icon">♡</span> một chút năng lượng vô tri, gửi cho Giang</span
+        ><button id="mus" aria-pressed="false" hidden>♫ Bật nhạc</button>
+      </header>
+      <section class="intro">
+        <h1>Một chút bình yên,<br />dành riêng cho bạn.</h1>
+        <p class="sub">
+          Nghỉ một chút, nạp thêm yêu thương nhé.
+        </p>
+      </section>
+      <section class="station" aria-label="Góc sạc pin">
+        <div class="scene" aria-hidden="true">
+          <div class="halo"></div>
+          <span class="bubble" id="bubble">mình ở đây nè ♡</span>
+          <div class="shadow"></div>
+          <div class="pet-wrap">
+            <div class="pet" id="pet">
+              <div class="charge-fill" id="charge"></div>
+              <span class="eye left"></span><span class="eye right"></span
+              ><b></b><b></b><i></i><span class="arm left"></span
+              ><span class="arm right"></span><span class="feet"></span>
+            </div>
+          </div>
+        </div>
+        <article class="letter">
+          <div class="letter-top">
+            <span>MỘT LỜI NHẮN NHỎ</span><span aria-hidden="true">♡</span>
+          </div>
+          <div class="card" id="card" aria-live="polite" aria-atomic="true">
+            <div>Ở đây có một chút dịu dàng,<br />để dành riêng cho bạn.</div>
+            <small>Không cần phải thật ổn mới được ghé đâu nhé.</small>
+          </div>
+        </article>
+      </section>
+      <div class="action">
+        <button id="go">Sạc pin cho mình nhé ♡</button>
+      </div>
+      <div class="rituals" aria-label="Những điều nhỏ cho bạn">
+        <button class="ritual" id="breathe">
+          <span class="icon">🌿</span
+          ><span
+            ><strong>Thở chậm</strong></span
+          ></button
+        ><button class="ritual" id="water">
+          <span class="icon">🍵</span
+          ><span
+            ><strong>Uống chút nước</strong></span
+          ></button
+        ><button class="ritual" id="star">
+          <span class="icon">🌟</span
+          ><span
+            ><strong>Nhận ngôi sao nhỏ</strong></span
+          >
+        </button>
+      </div>
+      <section id="music-panel" class="music-panel" hidden aria-label="Phonecert instrumental">
+        <p id="music-status" role="status">Phonecert - Instrumental</p>
+        <audio id="background-music" loop preload="none">
+          <source src="assets/phonecert-instrumental.mp3" type="audio/mpeg" />
+        </audio>
+      </section>
+      <footer>
+        Một góc nhỏ dành riêng cho bạn · Hôm nay, cứ là bạn thôi ♡
+      </footer>
+    </main>
+    <script>
+      var M = [
+        "Đôi khi, việc tốt nhất bạn có thể làm là dừng lại một chút, hít một hơi thật sâu và tự nhắc nhở bản thân rằng bạn đang làm tốt nhất có thể rồi.|Morgan Harper Nichols",
+        "Bạn không cần phải cố gắng làm cho mọi thứ ổn thỏa ngay lúc này. Đôi khi chỉ cần cho phép bản thân nghỉ ngơi là đủ.|Matt Haig · Những lý do để sống tiếp",
+        "Cuộc sống không phải lúc nào cũng cần bận rộn hay tiến về phía trước. Có những khoảng thời gian sinh ra chỉ để chúng ta thở và chữa lành.|Đại đức Haemin · Bước chậm lại giữa thế gian vội vã",
+        "Ngay cả cây cối cũng phải trút lá vào mùa thu để chuẩn bị đơm hoa vào mùa xuân. Bản thân bạn cũng cần những khoảng lặng để tích lũy lại năng lượng.|Rupi Kaur · Thập kỷ của những chữa lành",
+        "Nghỉ ngơi không phải là từ bỏ. Nghỉ ngơi là dừng lại để nạp nhiên liệu cho chặng đường tiếp theo.|Haemin Sunim · Yêu những điều không hoàn hảo",
+        "Bạn không hề tụt lùi, bạn chỉ đang ở trong một mùa trầm lặng của cuộc đời mình.|Brianna Wiest · The Mountain Is You",
+        "Đừng cố gắng trở thành một mặt trời luôn chói lọi. Đôi khi, hãy cho phép mình làm ngọn đèn dịu nhẹ tĩnh lặng.|May Sarton",
+        "Vết thương là nơi ánh sáng đi vào bên trong bạn.|Rumi",
+        "Sự dịu dàng lớn nhất bạn có thể dành cho thế giới là bắt đầu bằng việc dịu dàng với chính bản thân mình.|Yung Pueblo · Inward",
+        "Không sao cả nếu hôm nay tất cả những gì bạn làm được chỉ là thở và trải qua một ngày.|Tracey Black",
+        "Đôi khi người ta mệt mỏi không phải vì họ đã làm quá nhiều, mà vì họ đã quên mất lý do khiến mình bắt đầu và quên mất cách chăm sóc bản thân.|Soul · Cuộc Sống Nhiệm Màu — Pixar",
+        "Không sao đâu nếu hôm nay bạn không thể chiếu sáng cả thế giới. Chỉ cần giữ cho ngọn lửa nhỏ trong tim mình không tắt là được rồi.|Howl's Moving Castle · Lâu đài di động của Howl — Studio Ghibli",
+        "Mặt trời rồi sẽ lại mọc, và chúng ta sẽ thử lại một lần nữa.|The Lord of the Rings · Chúa tể những chiếc nhẫn",
+        "Khi bạn không thể bước tiếp, hãy cứ đi từng bước nhỏ một. Một bước cực kỳ nhỏ thôi cũng được.|Frozen II · Băng Giá 2 — Disney",
+        "Khóc không phải là biểu hiện của sự yếu đuối, đó là cách tâm hồn giải phóng những áp lực mà nó đã gánh vác quá lâu.|Inside Out · Những mảnh ghép cảm xúc — Pixar",
+        "Tự chăm sóc bản thân là cách bạn lấy lại sức mạnh của mình, chứ không phải là sự ích kỷ.|Lalah Delia",
+        "Giữa những ngày đông giá lạnh nhất, tôi mới nhận ra trong mình có một mùa hè vĩnh cửu không thể bị dập tắt.|Albert Camus",
+        "Bạn đã tự trách mình suốt nhiều năm qua và nó chẳng có tác dụng gì. Hãy thử khen ngợi và chấp nhận bản thân xem điều gì sẽ xảy ra.|Louise Hay · Chữa lành cơ thể",
+        "Tốc độ của bạn không quan trọng, miễn là bạn không dừng lại. Và đôi khi, dừng lại nghỉ một chút cũng là một phần của hành trình.|Confucius · Khổng Tử",
+        "Đừng đánh giá ngày hôm nay bằng số thu hoạch bạn hái được, mà hãy đánh giá bằng những hạt giống bạn đã gieo.|Robert Louis Stevenson",
+      ];
+      var E = ["🩵", "💚", "✨", "🍓", "🫧", "🌸"],
+        card = document.getElementById("card"),
+        pet = document.getElementById("pet"),
+        last = -1,
+        on = false,
+        musicStarted = false;
+      function burst(symbols) {
+        symbols = symbols || E;
+        for (var i = 0; i < 12; i++) {
+          var s = document.createElement("span");
+          s.className = "fl";
+          s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          s.style.left = Math.random() * 100 + "vw";
+          s.style.fontSize = 16 + Math.random() * 20 + "px";
+          s.style.setProperty("--d", 2.5 + Math.random() * 2 + "s");
+          s.style.setProperty("--x", Math.random() * 120 - 60 + "px");
+          s.style.setProperty("--r", Math.random() * 120 - 60 + "deg");
+          document.body.appendChild(s);
+          setTimeout(
+            function (x) {
+              x.remove();
+            }.bind(null, s),
+            5200,
+          );
+        }
+      }
+      var bag = [];
+      function pick() {
+        if (!bag.length) {
+          bag = M.map(function (_, i) {
+            return i;
+          });
+          for (var i = bag.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = bag[i];
+            bag[i] = bag[j];
+            bag[j] = temp;
+          }
+          if (bag[bag.length - 1] === last) bag.reverse();
+        }
+        var n = bag.pop();
+        last = n;
+        var p = M[n].split("|");
+        card.textContent = "";
+        var q = document.createElement("div");
+        q.textContent = "“" + p[0] + "”";
+        card.appendChild(q);
+        var t = document.createElement("small");
+        t.textContent = "— " + p[1];
+        t.title = "Nguồn do bạn cung cấp; chưa đối chiếu nguyên tác.";
+        card.appendChild(t);
+        card.className = "card";
+        void card.offsetWidth;
+        card.classList.add("a" + (1 + Math.floor(Math.random() * 4)));
+        pet.classList.remove("happy");
+        void pet.offsetWidth;
+        pet.classList.add("happy");
+        document.getElementById("charge").style.height =
+          60 + Math.random() * 28 + "%";
+        document.getElementById("bubble").textContent =
+          "vừa nhận thêm thương yêu ♡";
+        burst();
+        openMessageMusic();
+      }
+      var music = document.getElementById("background-music");
+      var musicButton = document.getElementById("mus");
+      var musicPanel = document.getElementById("music-panel");
+      var musicStatus = document.getElementById("music-status");
+      var playPending = false;
+      function updateMusicButton(playing) {
+        musicButton.textContent = playing ? "♫ Tạm dừng nhạc" : "♫ Bật nhạc";
+        musicButton.setAttribute("aria-pressed", String(playing));
+      }
+      function startMusic() {
+        if (!on || !music.paused || playPending) return;
+        playPending = true;
+        var result = music.play();
+        if (result && typeof result.then === "function") {
+          result.then(function () {
+            playPending = false;
+            if (!on) music.pause();
+          }).catch(function () {
+            playPending = false;
+            updateMusicButton(false);
+            if (on) musicStatus.textContent = "Chạm nút phát bên dưới để nghe nhé.";
+          });
+        } else { playPending = false; }
+      }
+      function stopMusic() { music.pause(); updateMusicButton(false); }
+      function openMessageMusic() {
+        if (!musicStarted) { musicStarted = true; on = true; }
+        startMusic();
+      }
+      music.volume = 0.35;
+      music.addEventListener("play", function () {
+        on = true;
+        musicStarted = true;
+        updateMusicButton(true);
+        musicStatus.textContent = "Phonecert - Instrumental";
+      });
+      music.addEventListener("pause", function () {
+        on = false;
+        updateMusicButton(false);
+      });
+      music.addEventListener("error", function () {
+        playPending = false;
+        updateMusicButton(false);
+        musicStatus.textContent = "Chưa tải được nhạc. Bạn tải lại trang nhé.";
+      });
+      document.getElementById("go").onclick = pick;
+      musicButton.onclick = function () {
+        musicStarted = true;
+        on = !on;
+        on ? startMusic() : stopMusic();
+      };
+      function littleNote(message, caption) {
+        openMessageMusic();
+        card.textContent = "";
+        var text = document.createElement("div");
+        text.textContent = message;
+        var small = document.createElement("small");
+        small.textContent = caption;
+        card.appendChild(text);
+        card.appendChild(small);
+        card.className = "card";
+        void card.offsetWidth;
+        card.classList.add("a1");
+      }
+      var breathTimers = [];
+      function endBreathing() {
+        breathTimers.forEach(clearTimeout);
+        breathTimers = [];
+        document.querySelector(".scene").classList.remove("breathing");
+      }
+      document.getElementById("go").addEventListener("click", endBreathing);
+      document.getElementById("breathe").onclick = function () {
+        endBreathing();
+        var scene = document.querySelector(".scene");
+        void scene.offsetWidth;
+        scene.classList.add("breathing");
+        littleNote(
+          "Hít vào thật nhẹ…",
+          "Cùng vòng tròn, chậm thôi. Không cần gắng sức nhé.",
+        );
+        for (var cycle = 0; cycle < 3; cycle++) {
+          if (cycle)
+            breathTimers.push(
+              setTimeout(function () {
+                littleNote(
+                  "Hít vào thật nhẹ…",
+                  "Dành một chút khoảng trống cho mình.",
+                );
+              }, cycle * 8000),
+            );
+          breathTimers.push(
+            setTimeout(
+              function () {
+                littleNote(
+                  "Rồi từ từ thở ra…",
+                  "Thả lỏng vai, mình đang ở đây cùng bạn.",
+                );
+              },
+              cycle * 8000 + 4000,
+            ),
+          );
+        }
+        breathTimers.push(
+          setTimeout(function () {
+            endBreathing();
+            littleNote(
+              "Cảm ơn bạn đã dành một chút dịu dàng cho mình.",
+              "Cứ nghỉ thêm nếu bạn muốn nhé ♡",
+            );
+          }, 24000),
+        );
+      };
+      document.getElementById("water").onclick = function () {
+        endBreathing();
+        littleNote(
+          "Một ngụm nước nhỏ, một chút thương mình.",
+          "Mình chờ ở đây, bạn cứ thong thả nhé 🍵",
+        );
+      };
+      document.getElementById("star").onclick = function () {
+        endBreathing();
+        littleNote(
+          "Tặng bạn một ngôi sao nhỏ, bỏ túi để dành cho những ngày cần lấp lánh nhé!",
+          "Không cần ước gì lớn lao, hôm nay có một niềm vui bé xíu là đủ rồi ✨",
+        );
+        burst(["⭐", "🌟", "✨"]);
+        pet.classList.remove("happy");
+        void pet.offsetWidth;
+        pet.classList.add("happy");
+      };
+      // Re-measure after every message so longer text is never clipped.
+      var page = document.querySelector(".page");
+      var fitFrame = null;
+      function fitPhoneScreen() {
+        fitFrame = null;
+        var compact = window.matchMedia("(max-width:760px), (max-height:500px) and (max-width:1000px)").matches;
+        if (!compact) { page.style.transform = ""; page.style.top = ""; return; }
+        var viewport = window.visualViewport;
+        var height = viewport ? viewport.height : window.innerHeight;
+        var scale = Math.min(1, (height - 8) / page.offsetHeight);
+        page.style.top = ((viewport ? viewport.offsetTop : 0) + height / 2) + "px";
+        page.style.transform = "translateY(-50%) scale(" + scale + ")";
+      }
+      function schedulePhoneFit() {
+        if (fitFrame === null) fitFrame = window.requestAnimationFrame(fitPhoneScreen);
+      }
+      new MutationObserver(schedulePhoneFit).observe(card, { childList:true, subtree:true, characterData:true });
+      window.addEventListener("resize", schedulePhoneFit);
+      window.addEventListener("load", schedulePhoneFit);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", schedulePhoneFit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedulePhoneFit);
+      schedulePhoneFit();
+    </script>
+  </body>
+</html>
